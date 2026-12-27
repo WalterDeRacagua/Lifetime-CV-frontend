@@ -1,23 +1,25 @@
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, withViewTransitions } from '@angular/router';
-
+import {
+  provideRouter,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+  withViewTransitions,
+} from '@angular/router';
+import { extraInterceptors, extraProviders } from '../environments/environment';
 import { routes } from './app.routes';
-import { providePrimeNG } from 'primeng/config';
-import { provideAnimations } from '@angular/platform-browser/animations';
-import Lara from '@primeng/themes/lara';
+import { authInterceptor } from './core/interceptors/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideZoneChangeDetection(),
-    provideRouter(routes, withViewTransitions()),
-    provideAnimations(),
-    providePrimeNG({
-      theme: {
-        preset: Lara,
-        options: {
-          darkModeSelector: '.dark',
-        },
-      },
-    }),
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(
+      routes,
+      withComponentInputBinding(),
+      withViewTransitions({ skipInitialTransition: true }),
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
+    ),
+    provideHttpClient(withInterceptors([authInterceptor, ...extraInterceptors])),
+    ...extraProviders,
   ],
 };

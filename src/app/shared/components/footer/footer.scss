@@ -1,33 +1,26 @@
-@import '../../../../variables';
-
-.footer {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-radius: 0;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-top: 1px solid rgba(139, 92, 246, 0.2);
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
-    inset 0 0 6px 3px rgba(139, 92, 246, 0.1);
-  padding: $spacing-xl;
-  height: $footer-height;
+footer {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 28px;
+  padding: 26px var(--gutter);
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.92rem;
 }
 
-.footer-content {
+.links {
   display: flex;
-  gap: $spacing-md;
-  align-items: center;
-  font-size: $font-size-sm;
-  color: #d1d5db;
+  flex-wrap: wrap;
+  gap: 4px 22px;
 }
 
-.separator {
-  color: #9ca3af;
-  font-weight: $font-weight-normal;
+a {
+  padding-block: 4px;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: var(--ink);
 }

@@ -1,59 +1,33 @@
-# LifetimeCvFrontend
+# Lifetime CV · Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+English | [Español](README.es.md)
 
-## Development server
+My CV as a website: experience, projects, skills and contact in four languages, with a private panel to edit everything. It uses the [Lifetime-CV-backend](https://github.com/WalterDeRacagua/Lifetime-CV-backend) API.
 
-To start a local development server, run:
+## What it does
 
-```bash
-ng serve
-```
+- **Public site** in Spanish, English, French and German, light and dark. It remembers each visitor's choice.
+- **Lifeline** on the home page, drawn to scale from studies and jobs.
+- **CV as PDF** from `/cv`: an A4 page with real text, in the chosen language.
+- **Panel** at `/admin`: profile, experience, projects (with drafts), skills, education, messages and visits.
+- **Claude-hosted version**: the site in a single file, edited from its own panel; only its owner can publish.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Run it
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+You need Node.js 20.19 or later.
 
 ```bash
-ng generate --help
+npm install
+npm run start:demo   # just the site, no database
+npm start            # with the backend API at http://localhost:3000
 ```
 
-## Building
+The site is at http://localhost:4200. Other commands: `npm run build`, `npm run build:hosted`, `npm test` and `npm run lint`.
 
-To build the project run:
+## Deploy it
 
-```bash
-ng build
-```
+In production the site calls `/api/v1` on its own domain. If the API lives elsewhere, change `apiUrl` in `src/environments/environment.prod.ts` and set the site's address as `FRONTEND_URL` in the backend. The server must return `index.html` for any route that is not a file.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## PrimeNG
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+PrimeNG is only used in the panel and is pinned to 21.1.1, which is MIT. From version 22 it has a commercial license, so check before upgrading: `npm run lint` fails if a non-MIT version gets in.

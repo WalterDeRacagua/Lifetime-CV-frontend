@@ -1,0 +1,46 @@
+<div class="page">
+  <nav class="panel" aria-label="Panel">
+    @for (link of links; track link.path) {
+      <a [routerLink]="'/admin/' + link.path" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><i class="pi" [class]="link.icon"></i>{{ link.label }}</a
+      >
+    }
+    @if (!publisher) {
+      <button (click)="logout()"><i class="pi pi-sign-out"></i>Cerrar sesión</button>
+    }
+  </nav>
+  <div>
+    @if (publisher; as site) {
+      <div class="publish" aria-live="polite">
+        @if (site.pending()) {
+          <p><b>Tienes cambios sin publicar.</b> De momento solo los ves tú.</p>
+          <div class="actions">
+            <button class="btn primary" [disabled]="site.publishing()" (click)="site.publish()">
+              {{ site.publishing() ? 'Publicando…' : 'Publicar cambios' }}
+            </button>
+            <button class="btn" [disabled]="site.publishing()" (click)="discard()">
+              Descartar
+            </button>
+          </div>
+        } @else {
+          <p>Todo está publicado. Solo tú puedes editar esta página.</p>
+        }
+        @if (site.error()) {
+          <p class="notice bad" role="alert">{{ site.error() }}</p>
+        }
+      </div>
+    }
+    @if (demo) {
+      <p class="demo">
+        Demo: puedes cambiarlo todo. Los cambios se ven en la web y se pierden al recargar.
+      </p>
+    }
+    <router-outlet />
+  </div>
+</div>
+<p-toast position="bottom-right" [life]="3500" />
+<p-confirmdialog
+  [style]="{ width: 'min(440px, calc(100vw - 24px))' }"
+  rejectButtonStyleClass="p-button-text"
+  acceptButtonStyleClass="p-button-danger"
+/>

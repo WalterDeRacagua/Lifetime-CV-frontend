@@ -1,36 +1,81 @@
-<p-menubar [model]="items" styleClass="custom-menubar">
-  <ng-template #start>
-    <div class="brand">
-      <img src="/lifetime_CV.png" alt="Lifetime CV" class="brand-logo" />
-    </div>
-  </ng-template>
+<header [class.open]="open()">
+  <a class="brand" routerLink="/home" (click)="open.set(false)">
+    <span>{{ profile()?.fullName ?? 'Lifetime CV' }}</span>
+  </a>
 
-  <ng-template #end>
-    <button class="hamburger-btn" (click)="toggleMobileMenu()" [class.active]="mobileMenuOpen()">
-      <i class="pi" [ngClass]="mobileMenuOpen() ? 'pi-times' : 'pi-bars'"></i>
-    </button>
-
-    <p-button label="Admin" icon="pi pi-lock" [outlined]="true" (onClick)="goToAdmin()"
-      styleClass="admin-btn-desktop" />
-  </ng-template>
-</p-menubar>
-
-@if (mobileMenuOpen()) {
-<div class="mobile-menu" [@slideDown]>
-  <div class="mobile-menu-grid">
-    @for (item of items; track item.label) {
-    <div class="mobile-menu-bubble" [routerLink]="item.routerLink" (click)="closeMobileMenu()"
-      (keyup.enter)="closeMobileMenu()" (keyup.space)="closeMobileMenu()" tabindex="0" [pTooltip]="item.label"
-      tooltipPosition="bottom">
-      <i class="pi" [ngClass]="item.icon"></i>
-    </div>
+  <nav id="menu" [attr.aria-label]="t().nav.menu">
+    @for (link of links; track link) {
+      <a
+        [routerLink]="'/' + link"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="open.set(false)"
+        >{{ t().nav[link] }}</a
+      >
     }
+    <a
+      routerLink="/cv"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="open.set(false)"
+      >CV</a
+    >
+    @if (access.showEntry()) {
+      <a class="panel-link" [routerLink]="access.entry()" (click)="open.set(false)">{{
+        t().nav.admin
+      }}</a>
+    }
+  </nav>
 
-    <div class="mobile-menu-bubble admin-bubble" (click)="goToAdmin(); closeMobileMenu()"
-      (keyup.enter)="goToAdmin(); closeMobileMenu()" (keyup.space)="goToAdmin(); closeMobileMenu()" tabindex="0"
-      pTooltip="Admin" tooltipPosition="bottom">
-      <i class="pi pi-lock"></i>
-    </div>
+  <div class="tools">
+    <label>
+      <span class="sr-only">{{ t().nav.language }}</span>
+      <select
+        #select
+        id="language"
+        [value]="i18n.language()"
+        (pointerdown)="pointer = true"
+        (keydown)="pointer = false"
+        (change)="choose(select)"
+      >
+        @for (language of languages; track language) {
+          <option [value]="language" [selected]="language === i18n.language()">
+            {{ language.toUpperCase() }}
+          </option>
+        }
+      </select>
+    </label>
+    <button
+      class="btn icon"
+      (click)="theme.toggle()"
+      [attr.aria-label]="t().nav.theme"
+      [title]="t().nav.theme"
+    >
+      <i
+        class="pi"
+        [class.pi-sun]="theme.theme() === 'dark'"
+        [class.pi-moon]="theme.theme() === 'light'"
+      ></i>
+    </button>
+    @if (access.showEntry()) {
+      <a
+        class="btn icon lock"
+        [routerLink]="access.entry()"
+        [attr.aria-label]="t().nav.admin"
+        [title]="t().nav.admin"
+        (click)="open.set(false)"
+      >
+        <i class="pi pi-lock"></i>
+      </a>
+    }
+    <button
+      class="btn icon burger"
+      (click)="open.set(!open())"
+      [attr.aria-label]="t().nav.menu"
+      [attr.aria-expanded]="open()"
+      aria-controls="menu"
+    >
+      <i class="pi" [class.pi-times]="open()" [class.pi-bars]="!open()"></i>
+    </button>
   </div>
-</div>
-}
+</header>

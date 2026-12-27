@@ -1,310 +1,141 @@
-@import '../../../../variables';
-
-.projects-page {
-  padding-top: $spacing-3xl;
-  max-width: 100%;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-
-.page-header {
-  text-align: center;
-  margin-bottom: $spacing-xl;
-  @include glass-card;
-  padding: $spacing-3xl;
-
-  @media (max-width: $breakpoint-md) {
-    padding: $spacing-xl;
-  }
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
-    border-radius: 20px 20px 0 0;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 1px;
-    height: 100%;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.8),
-      transparent,
-      rgba(255, 255, 255, 0.3)
-    );
-    border-radius: 20px 0 0 20px;
-  }
-}
-
-.page-title {
-  font-size: $font-size-3xl;
-  font-weight: $font-weight-bold;
-  color: $gray-900;
-  margin-bottom: $spacing-sm;
-  position: relative;
-  z-index: 1;
-}
-
-.page-description {
-  font-size: $font-size-lg;
-  color: $gray-600;
-  position: relative;
-  z-index: 1;
-}
-
-.bento-grid {
+.body {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 280px;
-  gap: $spacing-lg;
-
-  @media (max-width: $breakpoint-lg) {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 250px;
-  }
-
-  @media (max-width: $breakpoint-sm) {
-    grid-template-columns: 1fr;
-    grid-auto-rows: 300px;
-  }
+  align-content: start;
+  justify-items: start;
+  gap: 18px;
 }
 
-.bento-item {
-  position: relative;
+img {
+  width: 100%;
+  border: 1px solid var(--line);
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  padding-block: 28px clamp(36px, 5vw, 64px);
+  border-top: 1px solid var(--ink);
+}
+
+.list button,
+.github li a {
+  display: grid;
+  align-items: baseline;
+  gap: 4px 28px;
+  width: 100%;
+  padding: 18px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
   cursor: pointer;
-  padding: 8px;
-  @include glass-card;
-  transition:
-    transform $transition-base,
-    box-shadow $transition-base;
+}
 
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
-    border-radius: 20px 20px 0 0;
-    z-index: 2;
-  }
+.group {
+  margin-top: clamp(28px, 4vw, 56px);
 
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 1px;
-    height: 100%;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.8),
-      transparent,
-      rgba(255, 255, 255, 0.3)
-    );
-    border-radius: 20px 0 0 20px;
-    z-index: 2;
-  }
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow:
-      0 12px 40px rgba(0, 0, 0, 0.15),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-      inset 0 0 6px 3px rgba(255, 255, 255, 0.4);
-
-    .bento-overlay {
-      opacity: 1;
-    }
-  }
-
-  &:focus {
-    outline: 2px solid $primary-600;
-    outline-offset: 2px;
-  }
-
-  &-1 {
-    grid-column: span 2;
-    grid-row: span 2;
-
-    @media (max-width: $breakpoint-lg) {
-      grid-column: span 2;
-      grid-row: span 1;
-    }
-
-    @media (max-width: $breakpoint-sm) {
-      grid-column: span 1;
-    }
-  }
-
-  &-2,
-  &-3 {
-    grid-column: span 1;
-    grid-row: span 1;
-  }
-
-  &-4,
-  &-5 {
-    grid-column: span 2;
-    grid-row: span 1;
-
-    @media (max-width: $breakpoint-lg) {
-      grid-column: span 1;
-    }
+  h2 {
+    margin-bottom: 16px;
   }
 }
 
-.bento-content {
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  position: relative;
-  z-index: 1;
-  border-radius: 16px;
-  overflow: hidden;
+.list li:first-child button {
+  border-top-color: var(--ink);
 }
 
-.bento-content {
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  position: relative;
+.list button {
+  grid-template-columns: 1fr 2fr;
 }
 
-.bento-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.9) 0%,
-    rgba(0, 0, 0, 0.5) 50%,
-    rgba(0, 0, 0, 0.3) 100%
-  );
-  opacity: 0.8;
-  transition: opacity $transition-base;
+.list.images button {
+  grid-template-columns: 1fr 1.4fr 240px;
+}
+
+.list img {
+  align-self: start;
+}
+
+.what {
+  display: grid;
+  gap: 6px;
+  max-width: 60ch;
+}
+
+.list strong {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.list button:hover strong,
+.github li a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tech,
+.meta {
+  color: var(--soft);
+}
+
+.github {
+  margin-top: clamp(20px, 3vw, 40px);
+}
+
+.github header {
   display: flex;
-  align-items: flex-end;
-  padding: $spacing-lg;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 16px;
 }
 
-.bento-info {
-  color: white;
-  width: 100%;
+.github li a {
+  grid-template-columns: auto 1fr auto auto;
 }
 
-.bento-title {
-  font-size: $font-size-xl;
-  font-weight: $font-weight-bold;
-  margin-bottom: $spacing-xs;
+.github li i {
+  display: none;
 }
 
-.bento-description {
-  font-size: $font-size-sm;
+dialog {
+  width: min(680px, 100% - 32px);
+  padding: clamp(20px, 4vw, 40px);
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
 }
 
-:host ::ng-deep {
-  .bento-chip {
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);
-    color: white;
-    font-size: $font-size-xs;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-  }
+dialog img {
+  margin-bottom: 24px;
 }
 
-.dialog-image {
-  width: 100%;
-  height: auto;
-  border-radius: $radius-lg;
-  margin-bottom: $spacing-lg;
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
 }
 
-.dialog-content {
-  h4 {
-    font-size: $font-size-lg;
-    font-weight: $font-weight-semibold;
-    color: $gray-900;
+@media (max-width: 820px) {
+  .featured,
+  .list button,
+  .list.images button,
+  .github li a {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  p {
-    color: $gray-600;
-    line-height: 1.7;
+  .list button {
+    row-gap: 10px;
   }
 
-  a {
-    text-decoration: none;
-  }
-}
-
-.background-decoration {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.gradient-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.6;
-  animation: float 20s infinite ease-in-out;
-
-  &.orb-1 {
-    width: 500px;
-    height: 500px;
-    background: linear-gradient(135deg, $primary-500, $primary-600);
-    top: -100px;
-    left: -100px;
-    animation-delay: 0s;
+  .list img {
+    order: -1;
+    max-width: 420px;
   }
 
-  &.orb-2 {
-    width: 350px;
-    height: 350px;
-    background: linear-gradient(135deg, #a855f7, #ec4899);
-    bottom: -100px;
-    right: -100px;
-    animation-delay: 5s;
-  }
-
-  &.orb-3 {
-    width: 300px;
-    height: 300px;
-    background: linear-gradient(135deg, #06b6d4, #3b82f6);
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    animation-delay: 10s;
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  33% {
-    transform: translate(30px, -30px);
-  }
-  66% {
-    transform: translate(-20px, 20px);
+  .github li a span:empty {
+    display: none;
   }
 }

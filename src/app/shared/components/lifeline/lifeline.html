@@ -1,0 +1,58 @@
+<figure>
+  <figcaption>
+    <h2>{{ t().home.lifeline }}</h2>
+    <p>{{ t().home.lifelineHint }}</p>
+  </figcaption>
+
+  <div class="chart">
+    <div class="grid" aria-hidden="true">
+      @for (tick of ticks(); track tick.year) {
+        <span [style.left.%]="tick.left">{{ tick.year }}</span>
+      }
+      <strong>{{ t().common.today }}</strong>
+    </div>
+
+    <ol>
+      @for (row of rows(); track row.key; let i = $index) {
+        <li
+          [style.--at.%]="row.left"
+          [style.--width.%]="row.width"
+          [style.--i]="i"
+          [class.inside]="row.inside"
+          [class.current]="!row.end"
+          [class.open]="open() === row.key"
+          (pointerenter)="enter($event, row.key)"
+          (pointerleave)="leave($event)"
+        >
+          <button
+            type="button"
+            (click)="toggle(row.key)"
+            [attr.aria-expanded]="open() === row.key"
+            [attr.aria-controls]="'detail-' + row.key"
+          >
+            <i></i>
+            <span class="label">
+              <b>{{ row.name }}</b>
+              @if (!row.inside) {
+                <span>{{ row.detail }}</span>
+              }
+            </span>
+          </button>
+          @if (open() === row.key) {
+            <div class="detail" [id]="'detail-' + row.key">
+              <strong>{{ row.name }}</strong>
+              @if (row.detail) {
+                <p>{{ row.detail }}</p>
+              }
+              <p class="period">{{ row.period }}</p>
+              @if (row.text) {
+                <p class="text">{{ row.text }}</p>
+              }
+              <a routerLink="/experiences" [state]="{ stage: row.key }">{{ t().home.more }}</a>
+            </div>
+          }
+        </li>
+      }
+    </ol>
+  </div>
+</figure>

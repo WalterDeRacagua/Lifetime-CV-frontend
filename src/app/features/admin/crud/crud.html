@@ -1,0 +1,82 @@
+<header>
+  <h1>{{ config().title }}</h1>
+  <button class="btn primary" (click)="editing.set({ item: null })">
+    <i class="pi pi-plus"></i>{{ config().add }}
+  </button>
+</header>
+
+@if (failed()) {
+  <p class="notice bad" role="alert">
+    No se ha podido cargar la lista. <button class="btn" (click)="load()">Reintentar</button>
+  </p>
+} @else if (items(); as list) {
+  @if (list.length) {
+    <ul class="panel">
+      @for (item of list; track item.id; let i = $index, first = $first, last = $last) {
+        <li>
+          <div class="text">
+            <b>{{ config().name(item) }}</b>
+            @if (config().draft?.(item)) {
+              <span class="tag">Borrador</span>
+            }
+            <p>{{ config().detail(item) }}</p>
+          </div>
+          <div class="tools">
+            <button
+              class="btn icon"
+              [disabled]="first"
+              (click)="move(i, -1)"
+              [attr.aria-label]="'Subir ' + config().name(item)"
+            >
+              <i class="pi pi-arrow-up"></i>
+            </button>
+            <button
+              class="btn icon"
+              [disabled]="last"
+              (click)="move(i, 1)"
+              [attr.aria-label]="'Bajar ' + config().name(item)"
+            >
+              <i class="pi pi-arrow-down"></i>
+            </button>
+            <button
+              class="btn icon"
+              (click)="editing.set({ item })"
+              [attr.aria-label]="'Editar ' + config().name(item)"
+            >
+              <i class="pi pi-pencil"></i>
+            </button>
+            <button
+              class="btn icon danger"
+              (click)="remove(item)"
+              [attr.aria-label]="'Eliminar ' + config().name(item)"
+            >
+              <i class="pi pi-trash"></i>
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="panel empty">{{ config().empty }}</p>
+  }
+}
+
+<p-dialog
+  [visible]="!!editing()"
+  (visibleChange)="editing.set(null)"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: 'min(760px, calc(100vw - 24px))' }"
+  [header]="editing()?.item ? 'Editar «' + config().name(editing()!.item!) + '»' : config().add"
+>
+  @if (editing(); as current) {
+    <app-editor
+      [fields]="config().fields"
+      [value]="current.item"
+      [saving]="saving()"
+      (save)="save($event)"
+      (dismiss)="editing.set(null)"
+    />
+  }
+</p-dialog>

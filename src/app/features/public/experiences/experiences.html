@@ -1,49 +1,60 @@
-<div class="experiences-page">
-  <div class="background-decoration">
-    <div class="gradient-orb orb-1"></div>
-    <div class="gradient-orb orb-2"></div>
-    <div class="gradient-orb orb-3"></div>
-  </div>
+<div class="page">
+  <header class="page-head">
+    <h1>{{ t().experiences.title }}</h1>
+  </header>
 
-  <div class="page-header">
-    <h1 class="page-title">Experiencia Profesional</h1>
-    <p class="page-description">Mi trayectoria como desarrollador</p>
-  </div>
+  <app-state [of]="sources" />
 
-  <p-timeline [value]="experiences" styleClass="custom-timeline">
-    <ng-template #marker let-experience>
-      <div class="timeline-marker" (click)="toggleExpand(experience)" (keyup.enter)="toggleExpand(experience)"
-        (keyup.space)="toggleExpand(experience)" tabindex="0" role="button" [attr.aria-expanded]="experience.expanded"
-        [attr.aria-label]="'Expandir detalles de ' + experience.company">
-        <i class="pi pi-briefcase"></i>
-      </div>
-    </ng-template>
+  <ol>
+    @for (job of experiences.value(); track job.id) {
+      <li [id]="'j' + job.id" [class.current]="job.isCurrent" tabindex="-1">
+        <p class="years">
+          <b>{{ i18n.month(job.startDate) }}</b>
+          <span>– {{ i18n.until(job) }}</span>
+        </p>
+        <article>
+          <h2>{{ job.company }}</h2>
+          <p class="position">{{ i18n.text(job, 'position') }}</p>
+          @if (job.location) {
+            <p class="place"><i class="pi pi-map-marker"></i>{{ job.location }}</p>
+          }
+          <p>{{ i18n.text(job, 'description') }}</p>
+        </article>
+      </li>
+    }
+  </ol>
 
-    <ng-template #content let-experience>
-      <div class="timeline-content">
-        <!-- Header compacto -->
-        <div class="timeline-header" (click)="toggleExpand(experience)" (keyup.enter)="toggleExpand(experience)"
-          (keyup.space)="toggleExpand(experience)" tabindex="0" role="button" [attr.aria-expanded]="experience.expanded"
-          [attr.aria-label]="'Expandir detalles de ' + experience.company">
-          <div>
-            <h3 class="company-name">{{ experience.company }}</h3>
-            <p class="date-range">{{ experience.startDate }} - {{ experience.endDate }}</p>
-          </div>
-          <i [class]="experience.expanded ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"></i>
-        </div>
-
-        <!-- Panel expandible -->
-        <div class="timeline-details" [class.expanded]="experience.expanded">
-          <p-card>
-            <h4 class="position-title">{{ experience.position }}</h4>
-            <p class="location">
-              <i class="pi pi-map-marker"></i>
-              {{ experience.location }}
+  @if (education.value()?.length) {
+    <section>
+      <h2>{{ t().experiences.education }}</h2>
+      <ol>
+        @for (item of education.value(); track item.id) {
+          <li [id]="'e' + item.id" tabindex="-1">
+            <p class="years">
+              @if (item.startDate) {
+                <b>{{ i18n.month(item.startDate) }}</b>
+                <span>– {{ i18n.until(item) }}</span>
+              } @else {
+                <b>{{ i18n.month(item.endDate) }}</b>
+              }
             </p>
-            <p class="description">{{ experience.description }}</p>
-          </p-card>
-        </div>
-      </div>
-    </ng-template>
-  </p-timeline>
+            <article>
+              <h3>{{ i18n.text(item, 'title') }}</h3>
+              @if (item.institution) {
+                <p class="position">{{ item.institution }}</p>
+              }
+              @if (i18n.text(item, 'description'); as description) {
+                <p class="about">{{ description }}</p>
+              }
+              @if (item.url) {
+                <a [href]="item.url" target="_blank" rel="noopener">{{
+                  t().experiences.certificate
+                }}</a>
+              }
+            </article>
+          </li>
+        }
+      </ol>
+    </section>
+  }
 </div>

@@ -1,0 +1,104 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  @if (translatable().length) {
+    <div class="tabs" role="group" aria-label="Idioma del texto">
+      @for (tab of tabs; track tab.code) {
+        <button
+          type="button"
+          [attr.aria-pressed]="language() === tab.code"
+          (click)="language.set(tab.code)"
+        >
+          {{ tab.label }}
+        </button>
+      }
+    </div>
+  }
+
+  @if (language() === 'es') {
+    @for (field of fields(); track field.key) {
+      @if (shown(field)) {
+        <div
+          class="field"
+          [class.wide]="field.type === 'textarea' || field.type === 'list'"
+          [class.check]="field.type === 'checkbox'"
+        >
+          <label [for]="uid + '-' + field.key">{{ field.label }}</label>
+          @switch (field.type) {
+            @case ('textarea') {
+              <textarea
+                [id]="uid + '-' + field.key"
+                [formControlName]="field.key"
+                rows="5"
+                [attr.aria-invalid]="!!error(field)"
+              ></textarea>
+            }
+            @case ('select') {
+              <select [id]="uid + '-' + field.key" [formControlName]="field.key">
+                @for (option of field.options; track option.value) {
+                  <option [value]="option.value">{{ option.label }}</option>
+                }
+              </select>
+            }
+            @case ('checkbox') {
+              <input type="checkbox" [id]="uid + '-' + field.key" [formControlName]="field.key" />
+            }
+            @case ('number') {
+              <input
+                type="number"
+                [id]="uid + '-' + field.key"
+                [formControlName]="field.key"
+                [min]="field.min ?? null"
+                [max]="field.max ?? null"
+                [attr.aria-invalid]="!!error(field)"
+              />
+            }
+            @default {
+              <input
+                [type]="field.type === 'list' ? 'text' : field.type"
+                [id]="uid + '-' + field.key"
+                [formControlName]="field.key"
+                [attr.aria-invalid]="!!error(field)"
+              />
+            }
+          }
+          @if (error(field); as message) {
+            <small class="bad" role="alert">{{ message }}</small>
+          } @else if (field.hint) {
+            <small>{{ field.hint }}</small>
+          }
+        </div>
+      }
+    }
+  } @else {
+    @for (field of translatable(); track language() + field.key) {
+      @if (shown(field)) {
+        <div class="field wide">
+          <label [for]="uid + '-' + language() + '-' + field.key">{{ field.label }}</label>
+          @if (field.type === 'textarea') {
+            <textarea
+              [id]="uid + '-' + language() + '-' + field.key"
+              [formControlName]="language() + ':' + field.key"
+              rows="5"
+            ></textarea>
+          } @else {
+            <input
+              type="text"
+              [id]="uid + '-' + language() + '-' + field.key"
+              [formControlName]="language() + ':' + field.key"
+            />
+          }
+          <small>En español: {{ form.controls[field.key].value || 'sin texto' }}</small>
+        </div>
+      }
+    }
+    <p class="wide">Si dejas un campo vacío, en ese idioma se verá el texto en español.</p>
+  }
+
+  <div class="actions wide">
+    <button class="btn primary" [disabled]="saving()">
+      {{ saving() ? 'Guardando…' : 'Guardar' }}
+    </button>
+    @if (cancellable()) {
+      <button class="btn" type="button" (click)="dismiss.emit()">Cancelar</button>
+    }
+  </div>
+</form>

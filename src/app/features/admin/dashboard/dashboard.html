@@ -1,1 +1,61 @@
-<p>dashboard works!</p>
+<h1>Resumen</h1>
+
+@if (failed()) {
+  <p class="notice bad" role="alert">
+    No se han podido cargar los datos. <button class="btn" (click)="load()">Reintentar</button>
+  </p>
+}
+
+@if (stats(); as data) {
+  <section class="panel">
+    <header>
+      <h2>
+        Visitas en los últimos 30 días
+        @if (demo) {
+          <span class="tag">Datos de ejemplo</span>
+        }
+      </h2>
+      <strong>{{ data.visitsLast30Days }}</strong>
+    </header>
+    @if (data.visitsLast30Days) {
+      <div
+        class="bars"
+        role="img"
+        [attr.aria-label]="data.visitsLast30Days + ' visitas en los últimos 30 días'"
+      >
+        @for (day of days(); track day.label) {
+          <i [style.height.%]="day.height" [title]="day.label + ': ' + day.visits"></i>
+        }
+      </div>
+      <p class="scale">
+        <span>{{ days()[0].label }}</span><span>Hoy</span>
+      </p>
+    } @else {
+      <p>
+        Todavía no hay visitas. Empezarán a contar cuando alguien abra la web sin tener la sesión
+        iniciada.
+      </p>
+    }
+  </section>
+
+  <div class="columns">
+    @for (block of breakdowns(); track block.title) {
+      <section>
+        <h2>{{ block.title }}</h2>
+        @for (row of block.rows; track row.name) {
+          <div class="row">
+            <span>{{ row.name }}</span><b>{{ row.visits }}</b>
+            <i [style.width.%]="row.share"></i>
+          </div>
+        } @empty {
+          <p>Sin datos todavía.</p>
+        }
+      </section>
+    }
+    <section>
+      <h2>Mensajes sin leer</h2>
+      <strong>{{ data.unreadMessages }}</strong>
+      <p><a routerLink="/admin/messages">Ver mensajes</a></p>
+    </section>
+  </div>
+}

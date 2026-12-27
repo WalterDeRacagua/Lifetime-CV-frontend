@@ -1,1 +1,45 @@
-<p>messages works!</p>
+<h1>Mensajes</h1>
+
+@if (failed()) {
+  <p class="notice bad" role="alert">
+    No se han podido cargar los mensajes. <button class="btn" (click)="load()">Reintentar</button>
+  </p>
+}
+
+@if (messages(); as list) {
+  @if (list.length) {
+    <ul class="panel">
+      @for (message of list; track message.id) {
+        <li [class.unread]="!message.isRead">
+          <button
+            class="summary"
+            (click)="toggle(message)"
+            [attr.aria-expanded]="openId() === message.id"
+          >
+            <b>{{ message.subject }}</b>
+            <span>{{ message.name }}</span>
+            <time [attr.datetime]="message.createdAt">{{ date(message.createdAt) }}</time>
+            @if (!message.isRead) {
+              <span class="sr-only">Sin leer</span>
+            }
+          </button>
+          @if (openId() === message.id) {
+            <div class="content">
+              <p>{{ message.message }}</p>
+              <p class="from">{{ message.email }}</p>
+              <div class="actions">
+                <a class="btn primary" [href]="reply(message)">Responder por correo</a>
+                <button class="btn" (click)="markUnread(message)">Marcar como no leído</button>
+                <button class="btn danger" (click)="remove(message)">Eliminar</button>
+              </div>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="panel empty">
+      No hay mensajes. Los que lleguen desde la página de contacto aparecerán aquí.
+    </p>
+  }
+}

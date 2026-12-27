@@ -1,54 +1,103 @@
-@import '../../../../variables';
-
-.home {
-  padding-top: 80px;
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-3xl;
+.page {
+  display: grid;
+  gap: clamp(44px, 6vw, 84px);
 }
 
-.background-decoration {
-  position: fixed;
-  top: 0;
-  left: 0;
+.hero {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: end;
+  gap: 24px 64px;
+}
+
+h1 {
+  font-size: clamp(2.7rem, 6.6vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.headline {
+  margin-top: 16px;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  color: var(--soft);
+}
+
+.available {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.intro {
+  margin-bottom: 24px;
+  font-size: 1.1rem;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 2.4fr;
+  gap: 12px 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--ink);
+}
+
+.about p {
+  max-width: 46rem;
+  font-size: clamp(1.15rem, 1.9vw, 1.45rem);
+  line-height: 1.5;
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  padding-top: 28px;
+  border-top: 1px solid var(--ink);
+}
+
+.featured img {
   width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
+  border: 1px solid var(--line);
 }
 
-.gradient-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.6;
-  animation: float 20s infinite ease-in-out;
+.featured > div {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 18px;
+}
 
-  &.orb-1 {
-    width: 500px;
-    height: 500px;
-    background: linear-gradient(135deg, $primary-500, $primary-600);
-    top: -100px;
-    left: -100px;
-    animation-delay: 0s;
-  }
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--ink);
+}
 
-  &.orb-2 {
-    width: 350px;
-    height: 350px;
-    background: linear-gradient(135deg, #a855f7, #ec4899);
-    bottom: -100px;
-    right: -100px;
-    animation-delay: 5s;
-  }
+.cta h2 {
+  font-size: clamp(1.9rem, 4.4vw, 3.2rem);
+}
 
-  &.orb-3 {
-    width: 300px;
-    height: 300px;
-    background: linear-gradient(135deg, #06b6d4, #3b82f6);
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    animation-delay: 10s;
+.cta p {
+  margin-top: 10px;
+  color: var(--soft);
+}
+
+@media (max-width: 820px) {
+  .hero,
+  .about,
+  .featured {
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.tech {
+  color: var(--soft);
+}
+
+.mail {
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  overflow-wrap: anywhere;
 }

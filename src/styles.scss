@@ -1,96 +1,317 @@
-@import './variables';
-// PrimeIcons
-@import 'primeicons/primeicons.css';
+@use '@fontsource-variable/archivo';
+@use 'primeicons/primeicons.css';
 
-// PrimeFlex
-@import 'primeflex/primeflex.css';
+/* ============================================
+   SISTEMA DE DISEÑO - LIFETIME CV
+   Blanco, negro y líneas finas. El acento solo marca el presente.
+   ============================================ */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #121212);
+  --surface: light-dark(#ffffff, #1a1a1a);
+  --wash: light-dark(#f3f3f1, #1f1f1f);
+  --line: light-dark(#d9d9d5, #353535);
+  --ink: light-dark(#111111, #f2f2f0);
+  --soft: light-dark(#5c5c58, #a5a5a0);
+  --accent: light-dark(#d0021b, #ff5a4d);
+  --bad: light-dark(#b00016, #ff8b80);
+  --good: light-dark(#17663a, #7fd6a0);
+  --gutter: max(5vw, 20px);
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
 
-// En styles.scss
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap');
-
-// Reset básico
-* {
-  margin: 0;
-  padding: 0;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: 96px;
 }
 
 body {
-  font-family: $font-family;
-  font-size: $font-size-base;
-  background: $gray-50;
-  color: $gray-900;
-  line-height: 1.5;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font);
+  accent-color: var(--ink);
+  caret-color: var(--accent);
+  scrollbar-color: var(--soft) var(--bg);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-// Navbar
-.p-menubar {
-  background: white;
-  border: none;
-  border-bottom: 1px solid $gray-200;
-  box-shadow: $shadow-sm;
-  padding: $spacing-md $spacing-xl;
-  height: $navbar-height;
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
 }
 
-.p-menubar-root-list {
-  gap: $spacing-xs;
+ul,
+ol {
+  list-style: none;
 }
 
-.p-menubar-item-link {
-  color: $gray-600;
-  border-radius: $radius-md;
-  font-weight: $font-weight-medium;
-  font-size: $font-size-sm;
-  padding: $spacing-sm $spacing-md;
-  transition: all $transition-fast;
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-wrap: balance;
+}
 
-  &:hover {
-    background: $gray-100;
-    color: $primary-600;
+h1 {
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Piezas compartidas ---------- */
+.page {
+  width: min(1240px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-block: clamp(32px, 5vw, 64px) clamp(56px, 8vw, 104px);
+}
+
+.page-head {
+  max-width: 44rem;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.page-head p {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  color: var(--soft);
+}
+
+/* Bloque con borde fino: solo donde hay que agrupar controles */
+.panel {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 1px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font: 550 1rem/1.2 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled),
+.btn.primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--soft);
+  border-color: var(--soft);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn.icon {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+.btn.danger:hover:not(:disabled) {
+  border-color: var(--bad);
+  color: var(--bg);
+  background: var(--bad);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips li,
+.tag {
+  padding: 3px 9px;
+  background: var(--wash);
+  font-size: 0.9rem;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+}
+
+.field label {
+  font-size: 0.92rem;
+  font-weight: 550;
+}
+
+.field input:not([type='checkbox']),
+.field textarea,
+.field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--soft);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--font);
+}
+
+.field select option {
+  background: var(--surface);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.field input:not([type='checkbox'])[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+
+.field small {
+  color: var(--soft);
+  font-size: 0.85rem;
+}
+
+.field .bad {
+  color: var(--bad);
+}
+
+.notice {
+  padding: 14px 16px;
+  border: 1px solid currentColor;
+  font-weight: 500;
+}
+
+.notice.good {
+  color: var(--good);
+}
+
+.notice.bad {
+  color: var(--bad);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Movimiento ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
-.p-menubar-item-link[aria-current='page'] {
-  color: $primary-600;
-  background: $primary-50;
+/* ---------- CV en papel ---------- */
+@page {
+  size: A4;
+  margin: 14mm 15mm;
 }
 
-.p-menubar-item-icon {
-  color: inherit;
-}
-
-// Navbar Responsive
-@media (max-width: #{$breakpoint-lg}) {
-  .p-menubar {
-    padding: $spacing-md $spacing-lg;
-
-    .p-menubar-start {
-      flex: 0 0 auto;
-    }
-
-    .p-menubar-button,
-    .p-menubar-end {
-      margin-left: auto;
-    }
-
-    .p-menubar-button {
-      order: 1;
-    }
-
-    .p-menubar-end {
-      order: 2;
-      margin-left: $spacing-md;
-    }
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light !important;
   }
 
-  .p-menubar-root-list {
-    width: 100%;
+  body {
+    background: #fff;
   }
 
-  .p-menubar-item-link {
-    padding: $spacing-md;
+  app-navbar,
+  app-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .page {
+    width: auto;
+    padding: 0;
   }
 }

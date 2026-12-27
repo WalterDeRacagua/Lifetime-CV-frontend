@@ -1,0 +1,11 @@
+form {
+  display: grid;
+  gap: 18px;
+  max-width: 420px;
+  margin: clamp(0px, 5vh, 60px) auto 0;
+  padding: clamp(24px, 5vw, 42px);
+}
+
+h1 {
+  font-size: 2rem;
+}

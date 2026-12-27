@@ -1,0 +1,184 @@
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 18px;
+  margin-bottom: 18px;
+}
+
+figcaption p {
+  color: var(--soft);
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+.chart {
+  position: relative;
+  padding-top: 40px;
+}
+
+.grid span,
+.grid strong {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding-left: 7px;
+  border-left: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+/* El año en curso deja sitio a la palabra «Hoy» */
+.grid span:last-of-type {
+  font-size: 0;
+}
+
+.grid strong {
+  right: 0;
+  padding: 0 8px 0 0;
+  border: 0;
+  border-right: 2px solid var(--accent);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+ol {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding-bottom: 6px;
+}
+
+li {
+  position: relative;
+}
+
+.open {
+  z-index: 2;
+}
+
+button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+i {
+  position: absolute;
+  left: var(--at);
+  width: var(--width);
+  inset-block: 0;
+  background: light-dark(#dededa, #3a3a3a);
+  transform-origin: left;
+  animation: grow 0.7s calc(var(--i) * 90ms) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.open i {
+  background: light-dark(#c9c9c4, #4d4d4d);
+}
+
+.current i,
+.current.open i {
+  background: var(--ink);
+}
+
+.label {
+  position: relative;
+  display: grid;
+  width: calc(var(--at) - 14px);
+  justify-items: end;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.inside .label {
+  width: auto;
+  margin-left: calc(var(--at) + clamp(12px, 1.6vw, 20px));
+}
+
+.current.inside .label {
+  color: var(--bg);
+}
+
+/* Fondo propio para que la rejilla no cruce el texto */
+li:not(.inside) .label > * {
+  padding-left: 6px;
+  background: var(--bg);
+}
+
+b {
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  font-weight: 600;
+}
+
+.open b {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.detail {
+  --w: min(400px, 100%);
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  width: var(--w);
+  padding: 20px 22px 14px;
+  border: 1px solid var(--ink);
+  background: var(--surface);
+}
+
+.inside .detail {
+  right: auto;
+  left: min(var(--at), 100% - var(--w));
+}
+
+.detail strong {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.period {
+  color: var(--soft);
+}
+
+/* El texto completo está en la página de experiencia */
+.text {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 8px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.detail a {
+  padding-block: 10px;
+  font-weight: 550;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 560px) {
+  .grid span:nth-of-type(even) {
+    font-size: 0;
+  }
+}

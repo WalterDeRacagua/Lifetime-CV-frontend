@@ -1,0 +1,36 @@
+<div class="page">
+  <header class="page-head">
+    <h1>{{ t().privacy.title }}</h1>
+    <p>{{ t().privacy.updated }}: {{ reviewed() }}</p>
+  </header>
+
+  @for (section of sections(); track $index) {
+    <section>
+      <h2>{{ section.title }}</h2>
+      <div>
+        @for (line of section.text; track $index) {
+          <p>
+            @for (part of line; track $index) {
+              @switch (part) {
+                @case ('{name}') {
+                  <ng-container>{{ profile()?.fullName }}</ng-container>
+                }
+                @case ('{email}') {
+                  <a [href]="'mailto:' + profile()?.email">{{ profile()?.email }}</a>
+                }
+                @case ('{aepd}') {
+                  <a href="https://www.aepd.es" target="_blank" rel="noopener">{{
+                    t().privacy.aepd
+                  }}</a>
+                }
+                @default {
+                  <ng-container>{{ part }}</ng-container>
+                }
+              }
+            }
+          </p>
+        }
+      </div>
+    </section>
+  }
+</div>

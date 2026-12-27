@@ -94,7 +94,7 @@ export function answer(method: string, path: string, body: Record<string, unknow
 
   if (resource === 'auth') {
     return key === 'login'
-      ? { user: { id: 1, email: 'demo', name: 'Demo' }, accessToken: 'demo', refreshToken: 'demo' }
+      ? { user: { id: 1, email: 'demo', name: 'Demo' }, accessToken: 'demo' }
       : { accessToken: 'demo' };
   }
   if (resource === 'analytics')

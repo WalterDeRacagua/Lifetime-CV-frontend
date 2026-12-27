@@ -37,6 +37,7 @@ const Neutral = definePreset(Aura, {
   styleUrl: './layout.scss',
 })
 export class AdminLayout {
+  private readonly toast = inject(MessageService);
   protected readonly demo = environment.demo;
   protected readonly links = [
     { path: 'dashboard', label: 'Resumen', icon: 'pi-chart-bar' },
@@ -74,7 +75,14 @@ export class AdminLayout {
   }
 
   protected logout(): void {
-    this.auth.logout();
-    this.router.navigate(['/home']);
+    this.auth.logout().subscribe({
+      next: () => this.router.navigate(['/home']),
+      error: () =>
+        this.toast.add({
+          severity: 'error',
+          summary: 'No se ha podido cerrar la sesión',
+          detail: 'Sigue abierta. Comprueba la conexión y prueba otra vez.',
+        }),
+    });
   }
 }

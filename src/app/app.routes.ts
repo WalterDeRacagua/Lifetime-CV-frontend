@@ -29,6 +29,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/public/contact/contact').then((m) => m.Contact),
   },
   { path: 'cv', loadComponent: () => import('./features/public/cv/cv').then((m) => m.Cv) },
+  {
+    path: 'privacy',
+    loadComponent: () => import('./features/public/privacy/privacy').then((m) => m.Privacy),
+  },
 
   // Panel: todo menos el login exige sesión
   {

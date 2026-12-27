@@ -58,6 +58,9 @@
           }
         </div>
       }
+      <p class="wide first-layer">
+        {{ privacy() }} <a routerLink="/privacy">{{ t().privacy.title }}</a>
+      </p>
       <div class="wide">
         <button class="btn primary" [disabled]="status() === 'sending'">
           <i class="pi pi-send"></i

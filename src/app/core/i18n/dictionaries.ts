@@ -80,6 +80,59 @@ const es = {
     invalidEmail: 'Revisa el correo electrónico',
     min: 'Escribe al menos {n} caracteres',
     direct: 'O directamente por aquí',
+    privacy:
+      'Soy {name} y usaré estos datos solo para responderte. Puedes pedirme verlos, corregirlos o borrarlos.',
+  },
+  privacy: {
+    title: 'Privacidad',
+    updated: 'Última revisión',
+    who: {
+      title: 'Quién responde de tus datos',
+      text: ['Yo, {name}. Para cualquier cosa sobre tus datos, escríbeme a {email}.'],
+    },
+    write: {
+      title: 'Si me escribes',
+      text: [
+        'El formulario me envía tu nombre, tu correo, el asunto y el mensaje. Los uso solo para leerte y responderte. Hacen falta todos: sin ellos no podría contestarte.',
+        'La base legal es mi interés legítimo en atender a quien me escribe. No cedo tus datos ni los uso para publicidad. Solo pueden acceder a ellos las empresas que alojan esta web y mi correo, para prestar ese servicio.',
+        'Los mensajes se borran a los 12 meses, o antes si me lo pides.',
+      ],
+    },
+    writeHosted: {
+      title: 'Si me escribes',
+      text: [
+        'Esta versión no tiene formulario. Si me escribes por correo, uso tus datos solo para responderte. La base legal es mi interés legítimo en atender a quien me escribe. Borro el mensaje a los 12 meses, o antes si me lo pides.',
+      ],
+    },
+    visits: {
+      title: 'Las visitas',
+      text: [
+        'Cuento qué páginas se ven y en qué idioma, sin cookies y sin saber quién eres. Para frenar abusos, el servidor tiene tu dirección IP en memoria durante una hora como mucho. No la guardo.',
+      ],
+    },
+    host: {
+      title: 'Dónde está esta web',
+      text: [
+        'Esta versión está alojada en Claude, un servicio de Anthropic, que trata los datos de tu conexión según su propia política. Yo no añado ninguna medición.',
+      ],
+    },
+    browser: {
+      title: 'Lo que guarda tu navegador',
+      text: [
+        'No uso cookies de publicidad ni de seguimiento, y por eso no ves un aviso de cookies.',
+        'Si cambias el idioma o el tema, tu navegador lo recuerda hasta que borres sus datos.',
+      ],
+    },
+    browserServer:
+      'Lo que escribas en el formulario se guarda hasta que cierres la pestaña, para que no lo pierdas al recargar. El panel, donde solo entro yo, usa una cookie de sesión.',
+    rights: {
+      title: 'Tus derechos',
+      text: [
+        'Puedes pedirme ver, corregir o borrar tus datos, limitar su uso u oponerte a él. Escríbeme a {email}.',
+        'Si crees que no lo he hecho bien, puedes reclamar ante la {aepd}.',
+      ],
+    },
+    aepd: 'Agencia Española de Protección de Datos',
   },
   cv: {
     print: 'Guardar en PDF',
@@ -172,6 +225,59 @@ const en: Dictionary = {
     invalidEmail: 'Check the email address',
     min: 'Write at least {n} characters',
     direct: 'Or reach me directly',
+    privacy:
+      'I am {name} and I will only use these details to reply to you. You can ask me to see, correct or delete them.',
+  },
+  privacy: {
+    title: 'Privacy',
+    updated: 'Last reviewed',
+    who: {
+      title: 'Who is responsible for your data',
+      text: ['Me, {name}. For anything about your data, write to me at {email}.'],
+    },
+    write: {
+      title: 'If you write to me',
+      text: [
+        'The form sends me your name, email, subject and message. I only use them to read your message and reply. All of them are needed: without them I could not answer you.',
+        'The legal basis is my legitimate interest in replying to people who write to me. I do not share your data or use it for advertising. Only the companies that host this site and my email can access it, in order to provide that service.',
+        'Messages are deleted after 12 months, or sooner if you ask me.',
+      ],
+    },
+    writeHosted: {
+      title: 'If you write to me',
+      text: [
+        'This version has no form. If you email me, I only use your details to reply. The legal basis is my legitimate interest in replying to people who write to me. I delete the message after 12 months, or sooner if you ask me.',
+      ],
+    },
+    visits: {
+      title: 'Visits',
+      text: [
+        'I count which pages are viewed and in which language, without cookies and without knowing who you are. To prevent abuse, the server keeps your IP address in memory for one hour at most. I do not store it.',
+      ],
+    },
+    host: {
+      title: 'Where this site is hosted',
+      text: [
+        'This version is hosted on Claude, a service by Anthropic, which handles your connection data under its own policy. I add no tracking of my own.',
+      ],
+    },
+    browser: {
+      title: 'What your browser stores',
+      text: [
+        'I use no advertising or tracking cookies, which is why you see no cookie notice.',
+        'If you change the language or theme, your browser remembers it until you clear its data.',
+      ],
+    },
+    browserServer:
+      'What you type in the form is kept until you close the tab, so you do not lose it if you reload. The admin panel, which only I can enter, uses a session cookie.',
+    rights: {
+      title: 'Your rights',
+      text: [
+        'You can ask me to see, correct or delete your data, to restrict its use, or object to it. Write to me at {email}.',
+        'If you think I have not handled it properly, you can complain to the {aepd}.',
+      ],
+    },
+    aepd: 'Spanish Data Protection Agency',
   },
   cv: {
     print: 'Save as PDF',
@@ -262,6 +368,59 @@ const fr: Dictionary = {
     invalidEmail: 'Vérifiez l’adresse e-mail',
     min: 'Écrivez au moins {n} caractères',
     direct: 'Ou directement ici',
+    privacy:
+      'Je suis {name} et j’utiliserai ces données uniquement pour vous répondre. Vous pouvez me demander de les consulter, de les corriger ou de les supprimer.',
+  },
+  privacy: {
+    title: 'Confidentialité',
+    updated: 'Dernière révision',
+    who: {
+      title: 'Qui est responsable de vos données',
+      text: ['Moi, {name}. Pour toute question sur vos données, écrivez-moi à {email}.'],
+    },
+    write: {
+      title: 'Si vous m’écrivez',
+      text: [
+        'Le formulaire m’envoie votre nom, votre e-mail, l’objet et le message. Je les utilise uniquement pour vous lire et vous répondre. Tous sont nécessaires : sans eux, je ne pourrais pas vous répondre.',
+        'La base légale est mon intérêt légitime à répondre aux personnes qui m’écrivent. Je ne cède pas vos données et ne les utilise pas à des fins publicitaires. Seules les entreprises qui hébergent ce site et ma messagerie peuvent y accéder, pour fournir ce service.',
+        'Les messages sont supprimés au bout de 12 mois, ou avant si vous me le demandez.',
+      ],
+    },
+    writeHosted: {
+      title: 'Si vous m’écrivez',
+      text: [
+        'Cette version n’a pas de formulaire. Si vous m’écrivez par e-mail, j’utilise vos données uniquement pour vous répondre. La base légale est mon intérêt légitime à répondre aux personnes qui m’écrivent. Je supprime le message au bout de 12 mois, ou avant si vous me le demandez.',
+      ],
+    },
+    visits: {
+      title: 'Les visites',
+      text: [
+        'Je compte les pages consultées et leur langue, sans cookies et sans savoir qui vous êtes. Pour éviter les abus, le serveur garde votre adresse IP en mémoire pendant une heure au maximum. Je ne l’enregistre pas.',
+      ],
+    },
+    host: {
+      title: 'Où ce site est hébergé',
+      text: [
+        'Cette version est hébergée sur Claude, un service d’Anthropic, qui traite vos données de connexion selon sa propre politique. Je n’ajoute aucune mesure d’audience.',
+      ],
+    },
+    browser: {
+      title: 'Ce que votre navigateur conserve',
+      text: [
+        'Je n’utilise pas de cookies publicitaires ni de suivi : c’est pourquoi aucun bandeau n’apparaît.',
+        'Si vous changez la langue ou le thème, votre navigateur s’en souvient jusqu’à ce que vous effaciez ses données.',
+      ],
+    },
+    browserServer:
+      'Ce que vous écrivez dans le formulaire est conservé jusqu’à la fermeture de l’onglet, pour ne pas le perdre en rechargeant la page. Le panneau d’administration, auquel j’ai seul accès, utilise un cookie de session.',
+    rights: {
+      title: 'Vos droits',
+      text: [
+        'Vous pouvez me demander de consulter, corriger ou supprimer vos données, d’en limiter l’usage ou vous y opposer. Écrivez-moi à {email}.',
+        'Si vous estimez que je ne l’ai pas fait correctement, vous pouvez saisir l’{aepd}.',
+      ],
+    },
+    aepd: 'Agence espagnole de protection des données',
   },
   cv: {
     print: 'Enregistrer en PDF',
@@ -353,6 +512,59 @@ const de: Dictionary = {
     invalidEmail: 'Bitte E-Mail-Adresse prüfen',
     min: 'Mindestens {n} Zeichen eingeben',
     direct: 'Oder direkt hier',
+    privacy:
+      'Ich bin {name} und verwende diese Daten nur, um dir zu antworten. Du kannst sie bei mir einsehen, berichtigen oder löschen lassen.',
+  },
+  privacy: {
+    title: 'Datenschutz',
+    updated: 'Zuletzt geprüft',
+    who: {
+      title: 'Wer für deine Daten verantwortlich ist',
+      text: ['Ich, {name}. Bei allen Fragen zu deinen Daten schreib mir an {email}.'],
+    },
+    write: {
+      title: 'Wenn du mir schreibst',
+      text: [
+        'Das Formular schickt mir deinen Namen, deine E-Mail-Adresse, den Betreff und die Nachricht. Ich verwende sie nur, um sie zu lesen und dir zu antworten. Alle Angaben sind nötig: Ohne sie könnte ich dir nicht antworten.',
+        'Rechtsgrundlage ist mein berechtigtes Interesse, auf Nachrichten zu antworten. Ich gebe deine Daten nicht weiter und nutze sie nicht für Werbung. Zugriff haben nur die Unternehmen, die diese Website und mein E-Mail-Postfach hosten, um diesen Dienst zu erbringen.',
+        'Nachrichten werden nach 12 Monaten gelöscht, auf deinen Wunsch auch früher.',
+      ],
+    },
+    writeHosted: {
+      title: 'Wenn du mir schreibst',
+      text: [
+        'Diese Version hat kein Formular. Wenn du mir eine E-Mail schreibst, verwende ich deine Daten nur für die Antwort. Rechtsgrundlage ist mein berechtigtes Interesse, auf Nachrichten zu antworten. Ich lösche die Nachricht nach 12 Monaten, auf deinen Wunsch auch früher.',
+      ],
+    },
+    visits: {
+      title: 'Besuche',
+      text: [
+        'Ich zähle, welche Seiten in welcher Sprache aufgerufen werden, ohne Cookies und ohne zu wissen, wer du bist. Zum Schutz vor Missbrauch hält der Server deine IP-Adresse höchstens eine Stunde im Arbeitsspeicher. Ich speichere sie nicht.',
+      ],
+    },
+    host: {
+      title: 'Wo diese Website liegt',
+      text: [
+        'Diese Version wird auf Claude gehostet, einem Dienst von Anthropic, der deine Verbindungsdaten nach seinen eigenen Richtlinien verarbeitet. Ich füge keine eigene Messung hinzu.',
+      ],
+    },
+    browser: {
+      title: 'Was dein Browser speichert',
+      text: [
+        'Ich verwende keine Werbe- oder Tracking-Cookies, deshalb siehst du keinen Cookie-Hinweis.',
+        'Wenn du Sprache oder Design änderst, merkt sich dein Browser das, bis du seine Daten löschst.',
+      ],
+    },
+    browserServer:
+      'Was du ins Formular schreibst, bleibt bis zum Schließen des Tabs gespeichert, damit es beim Neuladen nicht verloren geht. Der Verwaltungsbereich, zu dem nur ich Zugang habe, verwendet ein Sitzungs-Cookie.',
+    rights: {
+      title: 'Deine Rechte',
+      text: [
+        'Du kannst deine Daten bei mir einsehen, berichtigen oder löschen lassen, ihre Verarbeitung einschränken lassen oder ihr widersprechen. Schreib mir an {email}.',
+        'Wenn du meinst, dass ich das nicht richtig gemacht habe, kannst du dich bei der {aepd} beschweren.',
+      ],
+    },
+    aepd: 'spanischen Datenschutzbehörde',
   },
   cv: {
     print: 'Als PDF speichern',

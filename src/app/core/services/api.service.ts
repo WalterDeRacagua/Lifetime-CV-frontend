@@ -16,13 +16,15 @@ export class Api {
     return this.http.get<Envelope<T>>(this.url(path)).pipe(map(({ data }) => data));
   }
 
+  /** `withCredentials` envía la cookie de sesión también cuando la API está en otro subdominio. */
   send<T>(
     method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
     path: string,
     body?: unknown,
+    withCredentials = false,
   ): Observable<T> {
     return this.http
-      .request<Envelope<T> | null>(method, this.url(path), { body })
+      .request<Envelope<T> | null>(method, this.url(path), { body, withCredentials })
       .pipe(map((response) => response?.data as T));
   }
 

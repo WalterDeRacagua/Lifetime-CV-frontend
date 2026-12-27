@@ -35,7 +35,7 @@ La web queda en http://localhost:4200.
 
 ## Publicarlo
 
-En producción la web llama a `/api/v1` en su mismo dominio. Si la API está en otro, cambia `apiUrl` en `src/environments/environment.prod.ts` y pon la dirección de la web en `FRONTEND_URL` del backend. El servidor debe devolver `index.html` para cualquier ruta que no sea un archivo.
+En producción la web llama a `/api/v1` en su mismo dominio. Si la API está en un subdominio, cambia `apiUrl` en `src/environments/environment.prod.ts` y pon la dirección de la web en `FRONTEND_URL` del backend. El servidor debe devolver `index.html` para cualquier ruta que no sea un archivo.
 
 ## Cómo está organizado
 

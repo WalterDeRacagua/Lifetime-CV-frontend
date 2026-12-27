@@ -1,0 +1,27 @@
+section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px clamp(24px, 5vw, 72px);
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  font-size: 1.45rem;
+}
+
+section div {
+  display: grid;
+  gap: 12px;
+  max-width: 65ch;
+}
+
+a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

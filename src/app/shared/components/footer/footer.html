@@ -1,7 +1,8 @@
 <footer>
   <span>&copy; {{ year }} {{ profile()?.fullName }}</span>
-  @if (profile(); as person) {
-    <span class="links">
+  <span class="links">
+    <a routerLink="/privacy">{{ t().privacy.title }}</a>
+    @if (profile(); as person) {
       @if (person.linkedinUrl) {
         <a [href]="person.linkedinUrl" target="_blank" rel="noopener">LinkedIn</a>
       }
@@ -11,6 +12,6 @@
         >
       }
       <a [href]="'mailto:' + person.email">{{ person.email }}</a>
-    </span>
-  }
+    }
+  </span>
 </footer>

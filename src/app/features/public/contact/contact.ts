@@ -1,19 +1,20 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { environment } from '../../../../environments/environment';
 import { I18n } from '../../../core/i18n/i18n.service';
 import { ContactService } from '../../../core/services/contact.service';
 import { ProfileService } from '../../../core/services/profile.service';
-import { storage } from '../../../core/services/storage';
+import { tabStorage } from '../../../core/services/storage';
 
 const DRAFT_KEY = 'lcv-contact-draft';
 type Status = 'idle' | 'sending' | 'sent' | 'failed' | 'limited';
 
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
@@ -24,6 +25,9 @@ export class Contact {
   protected readonly hosted = environment.hosted;
   protected readonly status = signal<Status>('idle');
   protected readonly fields = ['name', 'email', 'subject', 'message'] as const;
+  protected readonly privacy = computed(() =>
+    this.t().contact.privacy.replace('{name}', this.profile()?.fullName ?? ''),
+  );
   private readonly contact = inject(ContactService);
   private readonly fb = inject(NonNullableFormBuilder);
 
@@ -43,10 +47,10 @@ export class Contact {
 
   constructor() {
     this.restoreDraft();
-    // Lo escrito sobrevive a una recarga o a un cambio de página
+    // Lo escrito sobrevive a una recarga o a un cambio de página, y se borra al cerrar la pestaña
     this.form.valueChanges
       .pipe(takeUntilDestroyed())
-      .subscribe((value) => storage.set(DRAFT_KEY, JSON.stringify(value)));
+      .subscribe((value) => tabStorage.set(DRAFT_KEY, JSON.stringify(value)));
   }
 
   protected error(name: (typeof this.fields)[number]): string {
@@ -72,7 +76,7 @@ export class Contact {
       next: () => {
         this.status.set('sent');
         this.form.reset();
-        storage.set(DRAFT_KEY, null);
+        tabStorage.set(DRAFT_KEY, null);
       },
       error: (error: HttpErrorResponse) =>
         this.status.set(error.status === 429 ? 'limited' : 'failed'),
@@ -81,9 +85,9 @@ export class Contact {
 
   private restoreDraft(): void {
     try {
-      this.form.patchValue(JSON.parse(storage.get(DRAFT_KEY) ?? '{}'));
+      this.form.patchValue(JSON.parse(tabStorage.get(DRAFT_KEY) ?? '{}'));
     } catch {
-      storage.set(DRAFT_KEY, null);
+      tabStorage.set(DRAFT_KEY, null);
     }
   }
 }

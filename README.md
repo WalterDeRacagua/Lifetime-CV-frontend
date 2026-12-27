@@ -26,7 +26,7 @@ The site is at http://localhost:4200. Other commands: `npm run build`, `npm run 
 
 ## Deploy it
 
-In production the site calls `/api/v1` on its own domain. If the API lives elsewhere, change `apiUrl` in `src/environments/environment.prod.ts` and set the site's address as `FRONTEND_URL` in the backend. The server must return `index.html` for any route that is not a file.
+In production the site calls `/api/v1` on its own domain. If the API is on a subdomain, change `apiUrl` in `src/environments/environment.prod.ts` and set the site's address as `FRONTEND_URL` in the backend. The server must return `index.html` for any route that is not a file.
 
 ## PrimeNG
 

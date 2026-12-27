@@ -1,11 +1,13 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 import { App } from './app';
 import { routes } from './app.routes';
 import { demoInterceptor } from './core/demo/demo.interceptor';
 import { I18n } from './core/i18n/i18n.service';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
+import { AuthService } from './core/services/auth.service';
 
 /** Recorre la web contra la API en memoria. */
 describe('App', () => {
@@ -55,5 +57,33 @@ describe('App', () => {
   it('sin sesión, el panel lleva al login', async () => {
     await TestBed.inject(Router).navigateByUrl('/admin/projects');
     expect(TestBed.inject(Router).url).toBe('/admin/login');
+  });
+
+  it('al entrar no guarda ningún token en el navegador, y al salir olvida la sesión', async () => {
+    const auth = TestBed.inject(AuthService);
+    await firstValueFrom(auth.login('demo@test.dev', 'demo'));
+    expect({ ...localStorage }).toMatchObject({ 'lcv-session': '1' });
+    expect(JSON.stringify({ ...localStorage })).not.toContain(auth.accessToken());
+    await firstValueFrom(auth.logout());
+    expect(auth.hasSession()).toBe(false);
+    expect(auth.accessToken()).toBeNull();
+    expect(localStorage.getItem('lcv-session')).toBeNull();
+  });
+
+  it('la página de privacidad existe en los cuatro idiomas, con quién responde y sin huecos', async () => {
+    const page = await visit('/home');
+    await TestBed.inject(Router).navigateByUrl('/privacy');
+    for (const [language, title] of Object.entries({
+      es: 'Privacidad',
+      en: 'Privacy',
+      fr: 'Confidentialité',
+      de: 'Datenschutz',
+    })) {
+      TestBed.inject(I18n).use(language);
+      await vi.waitFor(() => expect(text(page)).toContain(title));
+      expect(text(page)).toContain('Sergio Sánchez Carrasco');
+      expect(page.querySelectorAll('app-privacy section').length).toBe(5);
+      expect(text(page)).not.toMatch(/[{}]/);
+    }
   });
 });

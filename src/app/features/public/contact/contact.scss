@@ -43,6 +43,11 @@ form {
   grid-column: 1 / -1;
 }
 
+.first-layer {
+  color: var(--soft);
+  font-size: 0.92rem;
+}
+
 [aria-live]:empty {
   display: none;
 }
